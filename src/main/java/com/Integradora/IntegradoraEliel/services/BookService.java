@@ -42,7 +42,7 @@ public class BookService {
         }
         return result;//Retorno la lista de libros activos
     }
-
+    //Obtiene el libro por ID
     public Book getBookById(Long id) {
         Node<Book> current = books.getHead();
         while (current != null) {
@@ -55,5 +55,43 @@ public class BookService {
             current = current.next;
         }
         return null; //Si no encuentra el libro
+    }
+    //A ver a ver aqui lo que hacemos es eliminar un libro
+    public Book updateBook(Long id, Book newData){
+        Book book = getBookById(id);//Buscamos el libro por ID
+        if (book != null) {
+            book.setTitle(newData.getTitle());//Actualizamos los datos del libro
+            book.setAuthor(newData.getAuthor());//como el titulo, autor, etc
+            book.setTotalCopies(newData.getTotalCopies());//segun los nuevos datos que le pasamos
+            //Finalmente retornamos el libro actualizado
+            return book;
+        }
+        return null; // Si no encuentra el libro
+    }
+    //Este metodo actualiza el estado activo/inactivo del libro
+    //Para que no se elimine fisicamente sino logicamente y eso significa que no aparecera en las listas
+    public Book updateStatus(Long id, boolean active){
+        Book book = getBookById(id);//Buscamos el libro por ID
+        if (book != null) {
+            book.setActive(active);//Actualizamos el estado del libro
+            return book;
+        }
+        return null; // Si no encuentra el libro
+    }
+    //Metodo para buscar libros por titulo
+    public List<Book> searchByTitle(String title){
+        List<Book> result = new ArrayList<>();//Aqui guardo los libros que coincidan con la busqueda
+        Node<Book> current = books.getHead();//Empiezo a recorrer la lista desde la cabeza
+        while (current != null){
+
+            //toLowerCase es para que pueda buscar el libro sin que importe mayusculas o minusculas
+            //aqui verifico que el libro este activo y que el titulo contenga la cadena que le pasamos
+            if (current.data.isActive() && current.data.getTitle().toLowerCase().contains(title.toLowerCase()))
+            {
+                result.add(current.data);//Si coincide lo agrego a la lista resultado
+            }
+            current = current.next;//Paso al siguiente nodo
+        }
+        return result;//Retorno la lista de libros que coinciden con la busqueda
     }
 }
