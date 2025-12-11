@@ -105,8 +105,8 @@ public class ArrayQueue<T> {
          for (int i = 0; i < size; i++){
              newArray[i] = array[(front + i) % capacity];
          }
-         array = newArray;
-         front= 0;
+         array = newArray;//Asigno el nuevo arreglo al viejo
+         front= 0; //El frente ahora es 0 porque copie toditito desde el inicio
          rear = size - 1; //-1 porque el indice empieza en 0
          capacity = newCapacity;
     }
