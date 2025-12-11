@@ -79,4 +79,5 @@ public class SinglyLinkedList<T> {
     public Node<T> getHead(){
         return head;
     }
+    //PSDT maldito sonnar cube a veces ayua y otras no jajajaaj
 }
