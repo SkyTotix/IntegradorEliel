@@ -1,4 +1,7 @@
 package com.Integradora.IntegradoraEliel.datastructures;
+
+import com.sun.jdi.request.BreakpointRequest;
+
 //Comenzamooooos con lo que no entiendo nada pero la doc de muredev me respalda XD
 //Esto es una cola con arreglo FIFO el primero que entra es el primero que sale
 public class ArrayQueue<T> {
@@ -34,6 +37,83 @@ public class ArrayQueue<T> {
         array[rear] = data;
         size ++;
     }
+    //Le sacamos el elemnto del frente de la cola (che lista golosa)
+
+    public T dequeue(){
+        if (isEmpty()){
+            return null;
+        }
+        T data = (T) array[front];
+        array[front] = null;
+        front = (front + 1) % capacity;
+        //los guiones del size son para que no de error al restar segun mouredev
+        size --;
+        return data;
+    }
+
+    //Ahora le voy a ver el que trae enfrente a la lista sin sacarlo
+    public T peek(){
+        if (isEmpty()){
+            return null;
+        }
+        return (T) array[front];
+    }
+    //Checo que no este vacia
+    public boolean isEmpty(){
+        return size == 0;
+    }
+    //Checo el tamano actual de la cola
+    public int size(){
+        return size;
+    }
+
+    //Busco la posicion de un elemento en la cola para devolver su indice
+    public int indexOf(T data){
+        for (int i = 0; i < size; i++){
+            int index = (front + i) % capacity;
+            //Aqui comparo si el elemento en esa posicion es igual al que ando buscando
+            if (array[index] != null && array[index].equals(data)){
+                return i;
+            }
+        }
+        return -1; //No lo encontro
+    }
+    //Creo un meotodo para eliminar un elemento en concreto de la cola
+    public boolean remove(T data){
+        int pos = indexOf(data);
+        if (pos == -1){
+            return false; //No lo encontro
+        }
+        for (int i = pos; i < size - 1; i++){
+            int currentIndex = (front + i) % capacity;
+            int nextIndex = (front + i + 1) % capacity;
+            array[currentIndex] = array[nextIndex];
+        }
+        array[(front + size - 1)% capacity] = null;
+        rear = (rear - 1 + capacity) % capacity;
+        size --;
+        return true;
+    }
+
+    //Oto metodo pero para aumentar el tamano del arreglo
+    private void resize(){
+         int newCapacity = capacity * 2;
+         Object[] newArray = new Object[newCapacity];
+         for (int i = 0; i < size; i++){
+             newArray[i] = array[(front + i) % capacity];
+         }
+         array = newArray;
+         front= 0;
+         rear = size - 1;
+         capacity = newCapacity;
+    }
+    public T get(int index){
+        if (index < 0 || index >= size ){
+            return null;
+        }
+        return (T) array[(front + index) % capacity];
+    }
+
 
 
 
