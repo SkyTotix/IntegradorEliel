@@ -7,7 +7,7 @@ import com.sun.jdi.request.BreakpointRequest;
 public class ArrayQueue<T> {
     private Object[] array; //Esta vaina es el arreglo donde se van a guardar los elementos de la cola
     private int front; //Este es el indice del primer elemento de la cola por donde sale
-    private int near;// Este es el indice del ultimo elemento de la cola por donde de le entra jaja
+    private int rear;// Este es el indice del ultimo elemento de la cola por donde de le entra jaja
     private int size; //Este es el tamano actual de la cola
     private int capacity; //Esta es la capacidad maxima del arreglo que si no pasan cositas malas
 
@@ -17,7 +17,7 @@ public class ArrayQueue<T> {
         this.capacity = capacity;
         this.array = new Object[capacity];
         this.front = 0;
-        this.near = -1;
+        this.rear = -1;
         this.size = 0;
     }
 
