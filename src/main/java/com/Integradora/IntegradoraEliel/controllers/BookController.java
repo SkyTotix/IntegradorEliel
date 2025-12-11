@@ -34,6 +34,18 @@ public class BookController {
     public ResponseEntity<List<Book>> getAllBooks() {
         return ResponseEntity.ok(bookService.getAllBooks());//Llamamos al servicio para obtener todos los libros y retornamos la respuesta
     }
+    //GET /api/books/{id} esto obtiene un libro por su ID
+    //en espanol estamos diciendo que este metodo maneja las peticiones GET a /books/{id}
+    //donde {id} es un parametro de ruta que representa el ID del libro que queremos obtener
+   @GetMapping ("/{id}")
+    public ResponseEntity<Book> getBookById(@PathVariable Long id){
+        //aqui usamos el servicio para obtener el libro por su ID
+        Book book = bookService.getBookById(id);
+        if(book != null){
+            return ResponseEntity.ok(book);//Si encontramos el libro retornamos el libro
+        }
+        return ResponseEntity.notFound().build();//Si no lo encontramos retornamos un 404 error
+   }
 
 
 }
