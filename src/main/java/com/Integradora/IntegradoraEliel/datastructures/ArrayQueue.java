@@ -88,13 +88,13 @@ public class ArrayQueue<T> {
             return false; //No lo encontro
         }
         for (int i = pos; i < size - 1; i++){
-            int currentIndex = (front + i) % capacity;
-            int nextIndex = (front + i + 1) % capacity;
-            array[currentIndex] = array[nextIndex];
+            int currentIndex = (front + i) % capacity;//Indice actual
+            int nextIndex = (front + i + 1) % capacity;//Indice siguiente
+            array[currentIndex] = array[nextIndex];//Desplazo los elementos hacia adelante
         }
-        array[(front + size - 1)% capacity] = null;
-        rear = (rear - 1 + capacity) % capacity;
-        size --;
+        array[(front + size - 1)% capacity] = null;//Limpio la ultima posicion
+        rear = (rear - 1 + capacity) % capacity;//Actualizo el indice del final de la cola
+        size --;//Disminuyo el tamano
         return true;
     }
 
