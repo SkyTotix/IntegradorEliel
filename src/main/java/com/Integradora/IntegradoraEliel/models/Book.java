@@ -4,7 +4,7 @@ import com.Integradora.IntegradoraEliel.datastructures.ArrayQueue;
 
 public class Book {
 
-    private Long id;//Long porque puede ser un numero gradesito
+    private Long id;//Long porque puede ser un numero gradesito y lo importante puede ser null
     private String title;
     private String author;
     private int totalCopies;
