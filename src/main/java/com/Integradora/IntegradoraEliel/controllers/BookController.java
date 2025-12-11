@@ -46,6 +46,20 @@ public class BookController {
         }
         return ResponseEntity.notFound().build();//Si no lo encontramos retornamos un 404 error
    }
+    //PUT /api/books/{id} esto actualiza el estado del librito por su ID
+   @PutMapping("/{id}")
+    public ResponseEntity<Book> updateBook(@PathVariable Long id, @RequestBody Book book){
+       //Aqui usamos el servicio para actualizar el libro
+        Book updated = bookService.updateBook(id, book);
+        if(updated != null){
+            return ResponseEntity.ok(updated);//Si se actualizo retornamos el libro actualizado
+        }
+        return ResponseEntity.notFound().build();//Si no encontramos el libro retornamos un 404 error
+   }
+   @GetMapping("/search")
+    public ResponseEntity<List<Book>> searchByTitle(@RequestParam String title){
+        return ResponseEntity.ok(bookService.searchByTitle(title));
+   }
 
 
 }
