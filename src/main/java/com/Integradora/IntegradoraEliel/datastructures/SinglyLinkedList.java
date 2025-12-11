@@ -44,5 +44,39 @@ public class SinglyLinkedList<T> {
         return actual.data;
 
     }
-
+    //Elimina un elemento por su posicion al igual que mas arrbita por su indice
+    public T remove(int index){
+        if (index < 0 || index >= size){
+            return null;
+        }
+        T removed;
+        if (index == 0){
+            //si es el primer elemento solo avanzo la cabeza al siguiente nodo
+            removed = head.data;
+            head = head.next;
+        } else {
+            //Busco el nodo anterior al que quiero eliminar para conectar su siquiente con el siguiente
+            //del que quiero eliminar
+            Node<T> actual = head;
+            for (int i = 0; i < index - 1; i++){
+                actual = actual.next;
+            }
+            removed = actual.next.data;
+            actual.next = actual.next.next;
+        }
+        size --;
+        return removed;
+    }
+    // Devuelve el tamano de la lista
+    public int size(){
+        return size;
+    }
+    //Verifica si la lista esta vacia
+    public boolean isEmpty() {
+        return size == 0;
+    }
+    //Obtengo el primer nodo para que pueda recorrer la lista
+    public Node<T> getHead(){
+        return head;
+    }
 }
