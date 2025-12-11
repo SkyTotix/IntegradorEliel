@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController//indica que esta clase maneja peticiones a la API REST
-@RequestMapping("/books")//ruta base para todas las peticiones relacionadas con libros, esto ya lo veo en scalar
+@RequestMapping("/api/books")//ruta base para todas las peticiones relacionadas con libros, esto ya lo veo en scalar
 public class BookController {
     private BookService bookService;
 
@@ -18,7 +18,7 @@ public class BookController {
         this.bookService = bookService;
     }
     // POST /books esto crea un nuevo libro y lo agrega al sistema
-    @PostMapping
+    @PostMapping("")
     //El @RequestBody indica que el libro viene en el cuerpo de la peticion
     //en espanol estamos diciendo que el metodo createBook maneja las peticiones POST a /books
     //y espera un objeto Book en el cuerpo de la peticion para crear un nuevo libro
