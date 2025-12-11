@@ -107,13 +107,14 @@ public class ArrayQueue<T> {
          }
          array = newArray;
          front= 0;
-         rear = size - 1;
+         rear = size - 1; //-1 porque el indice empieza en 0
          capacity = newCapacity;
     }
     public T get(int index){
         if (index < 0 || index >= size ){
             return null;
         }
+        // Uso el mismo truco del modulo para encontrar el indice correcto en el arreglo circular
         return (T) array[(front + index) % capacity];
     }
 
