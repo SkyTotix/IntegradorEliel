@@ -7,7 +7,7 @@ package com.Integradora.IntegradoraEliel.datastructures;
 public class Node<T> {
     //T significa que puede guardar cualquier tipo de dato
     public T data; //El datito que guarda este nod ejem. un librito en el contexto de este proyecto
-    public Node<T>;
+    public Node<T>; //Este es para que el nodo apunte al siguiente nodo
     //El constructor se va a llamar cuando creemos un nuevo nodito
     public Node(T data){
         this.data = data;
