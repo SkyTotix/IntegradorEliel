@@ -1,9 +1,12 @@
 package com.Integradora.IntegradoraEliel.controllers;
 
 
+import com.Integradora.IntegradoraEliel.models.Book;
 import com.Integradora.IntegradoraEliel.services.BookService;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController//indica que esta clase maneja peticiones a la API REST
 @RequestMapping("/books")//ruta base para todas las peticiones relacionadas con libros, esto ya lo veo en scalar
@@ -14,5 +17,23 @@ public class BookController {
     public BookController(BookService bookService){
         this.bookService = bookService;
     }
+    // POST /books esto crea un nuevo libro y lo agrega al sistema
+    @PostMapping
+    //El @RequestBody indica que el libro viene en el cuerpo de la peticion
+    //en espanol estamos diciendo que el metodo createBook maneja las peticiones POST a /books
+    //y espera un objeto Book en el cuerpo de la peticion para crear un nuevo libro
+    public ResponseEntity<Book> createBook(@RequestBody Book book){
+        Book created = bookService.addBook(book);//Aqui llamamos al servicio para agregar el libro
+        return ResponseEntity.ok(created);//Retornamos una respuesta con el libro creado
+    }
+    //GET /api/books esto obtiene todos los libros disponibles en el sistema
+    @GetMapping
+    //El metodo getAllBooks maneja las peticiones GET a /books y retorna una lista de todos los libros
+    //en espanol estamos diciendo que este metodo responde a las peticiones GET a /books
+    //y devuelve una lista de todos los libros disponibles
+    public ResponseEntity<List<Book>> getAllBooks() {
+        return ResponseEntity.ok(bookService.getAllBooks());//Llamamos al servicio para obtener todos los libros y retornamos la respuesta
+    }
+
 
 }
