@@ -30,5 +30,19 @@ public class SinglyLinkedList<T> {
 
 
     }
+    // Consigue el elemento por su posicion atravez del indice
+    public T get(int index){
+        //Si se cumple esto retorno vacio porque no puede existir ese indice jaja
+        if(index < 0 || index >= size){
+            return null;
+        }
+        //Si no pues recorro la lista para llegar a su indice que quiero y retorno lo que tiene adentro
+        Node<T> actual = head;
+        for(int i = 0; i < index; i++){
+            actual = actual.next;
+        }
+        return actual.data;
+
+    }
 
 }
