@@ -87,6 +87,7 @@ public class ArrayQueue<T> {
         if (pos == -1){
             return false; //No lo encontro
         }
+        //Desplazo los elementos hacia adelante desde la posicion encontrada
         for (int i = pos; i < size - 1; i++){
             int currentIndex = (front + i) % capacity;//Indice actual
             int nextIndex = (front + i + 1) % capacity;//Indice siguiente
@@ -100,7 +101,7 @@ public class ArrayQueue<T> {
 
     //Oto metodo pero para aumentar el tamano del arreglo
     private void resize(){
-         int newCapacity = capacity * 2;
+         int newCapacity = capacity * 2;//esto lo hago para duplicar el tamano del arreglo
          Object[] newArray = new Object[newCapacity];
          for (int i = 0; i < size; i++){
              newArray[i] = array[(front + i) % capacity];
