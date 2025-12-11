@@ -33,6 +33,9 @@ public class ArrayQueue<T> {
             resize();
 
         }
+        //COMO DATO SEGUN UN CURSITO QUE ANDO VIENDO EL '%' ME AYUDA A VOLVER A EMPEZAR EL ARREGLO
+        //CUANDO LLEGA AL FINAL ASI QUE NO SE SALE COMO QUE DEL RANGO NO ENTIENDO MUY BIEN COMO FUNCIONA
+        //PERO FUNCIONA JAJAJA Y SI MOUREDEV LO DICE PUES ASI SERA
         rear = (rear + 1) % capacity;
         array[rear] = data;
         size ++;
