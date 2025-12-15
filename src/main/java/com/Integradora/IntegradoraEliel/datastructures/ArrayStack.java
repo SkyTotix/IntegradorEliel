@@ -69,4 +69,15 @@ public class ArrayStack<T> {
         capacity = newCapacity; //Actualizo la capacidad
     }
 
+    //Este metodo es para obtener todos los elementos de la pila como un arreglo
+    //lo agrego hasta ahora porque se me olvido me lleva el tren jajaj pero bueno
+    //ya esta aqui me di cuenta hasta que estaba haciendo el otro servicio
+    public Object[] toArray(){
+        Object[] result = new Object[top + 1]; //Creo un arreglo del tamano actual de la pila
+        for (int i = 0; i <= top; i++){
+            result[i] = array[i]; //Copio cada elemento
+        }
+        return result;
+    }
+
 }
