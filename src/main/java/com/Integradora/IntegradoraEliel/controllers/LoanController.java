@@ -32,12 +32,17 @@ public class LoanController {
         return ResponseEntity.ok(result);
     }
     //Obtener todos los prestamos activos
-    @GetMapping ("/active")
+    @GetMapping("/active")
     public ResponseEntity<List<Loan>> getActiveLoans() {
         return ResponseEntity.ok(loanService.getActiveLoans());
     }
-    //Obtener prestamos por usuario
+    //Obtener todos los prestamos
     @GetMapping
+    public ResponseEntity<List<Loan>> getAllLoans(){
+        return ResponseEntity.ok(loanService.getActiveLoans());
+    }
+    //Obtener prestamos por usuario
+    @GetMapping("/user/{userId}")
     public ResponseEntity<List<Loan>> getLoanByUser(@PathVariable Long userId){
         return ResponseEntity.ok(loanService.getLoansByUser(userId));
     }
