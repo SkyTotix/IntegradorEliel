@@ -9,6 +9,8 @@ import com.Integradora.IntegradoraEliel.models.Loan;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class LoanService {
@@ -108,6 +110,52 @@ public class LoanService {
         }
         return null; // Si no encuentra el prestamo
     }
-    public Lis
+    //Obtengo todos los prestamos activos (no devueltos)
+    public List<Loan> getActiveLoans(){
+        List<Loan> result = new ArrayList<>();//Lista donde guardare los prestamos activos
+        Node<Loan> current = loans.getHead();//Empiezo desde la cabeza
+        while (current != null) {
+            //Si el prestamo no ha sido devuelto lo agrego a la lista resultado
+            if (!current.data.isReturned()){
+                result.add(current.data);//Agregar a la lista
+            }
+            current = current.next;//Sigo al siguiente nodo
+        }
+        return result;//Retorno la lista de prestamos activos
+    }
+    //Obtengo los prestamos de un usuario especifico
+    public List<Loan> getLoansByUser(Long userId){
+        List<Loan> result = new ArrayList<>();//Lista donde guardare los prestamos del usuario
+        Node<Loan> current = loans.getHead();//Empiezo desde la cabeza
+        while (current != null){
+            //Si el prestamo pertenece al usuario lo agrego a la lista resultado
+            if (current.data.getUserId().equals(userId)){
+                result.add(current.data);//Agregar a la lista
+            }
+            current = current.next;//Sigo al siguiente nodo
+        }
+        return result;
+    }
+    //Elimino un prestamo por su ID esot es para el UNDO
+    public boolean deleteLoan(Long loanId){
+        Node<Loan> current = loans.getHead();//Empiezo desde la cabeza
+        int index = 0;//Indice para rastrear la posicion
+        while (current != null){
+            //Si encuentro el prestamo con el ID igual al que me pasaron lo elimino
+            if (current.data.getId().equals(loanId)){
+                loans.remove(index);//Elimino el prestamo de la lista
+                return true;//Retorno true indicando que se elimino exitosamente
+            }
+            current = current.next;//Sigo al siguiente nodo
+            index++; //Incremento el indice
+        }
+        return false;//Si no lo encuentro retorno false
+    }
+    public void restoreLoan(Loan loan){
+        loan.setReturned(false);
+        loan.setReturnDate(null);
+    }
+
+
 
 }
