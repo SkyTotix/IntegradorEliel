@@ -2,7 +2,6 @@ package com.Integradora.IntegradoraEliel.controllers;
 
 import com.Integradora.IntegradoraEliel.models.User;
 import com.Integradora.IntegradoraEliel.services.UserService;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

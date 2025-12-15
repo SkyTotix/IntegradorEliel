@@ -25,7 +25,7 @@ public class HistoryController {
         this.loanService = loanService;
         this.bookService = bookService;
     }
-    // Este endpoint obtiene todo el historial de acciones
+    // aca obtengo todo el historial de acciones
     @GetMapping
     public ResponseEntity<?> getHistory(){
         return ResponseEntity.ok(historyService.getAll());
