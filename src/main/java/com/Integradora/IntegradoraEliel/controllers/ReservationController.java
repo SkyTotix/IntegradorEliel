@@ -5,9 +5,7 @@ import com.Integradora.IntegradoraEliel.services.BookService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -26,23 +24,23 @@ public class ReservationController {
         if (book == null) {
             return ResponseEntity.notFound().build();
         }
-        // construi una lista de mapas para representar la lista de espera con posiciones
-        List<Map<String, Object>> waitList = new ArrayList<>();
-        int position = 1; // Posición inicial en la lista de espera
+        // Construimos un arreglo de mapas para representar la lista de espera con posiciones
+        int size = book.getWaitingList().size();
+        Object[] waitList = new Object[size];
+
         // Recorro la lista de espera del libro
-        for (int i = 0; i < book.getWaitingList().size(); i++) {
+        for (int i = 0; i < size; i++) {
             Long userId = book.getWaitingList().get(i);// Obtengo el ID del usuario en la posición i
             Map<String, Object> entry = new HashMap<>();// Creo un mapa para representar la entrada
-            entry.put("position", position);// Agrego la posición y el ID del usuario al mapa
+            entry.put("position", i + 1);// Agrego la posición (empieza en 1)
             entry.put("userId", userId);// Agrego el ID del usuario al mapa
-            waitList.add(entry);// Agrego la entrada a la lista de espera
-            position++;// Incremento la posición
+            waitList[i] = entry;// Agrego la entrada al arreglo
         }
 
         return ResponseEntity.ok(waitList);// Retorno la lista de espera
     }
 
-    // DELETE /api/reservations?userId=1&bookId=2 - Cancelar reservacion
+    //cancelo la reservacion de un usuario para un libro especifico
     @DeleteMapping
     public ResponseEntity<String> cancelReservation(@RequestParam Long userId, @RequestParam Long bookId) {
         Book book = bookService.getBookById(bookId);// pido el libro por su ID

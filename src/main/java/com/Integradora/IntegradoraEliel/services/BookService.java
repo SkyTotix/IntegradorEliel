@@ -7,8 +7,6 @@ import com.Integradora.IntegradoraEliel.datastructures.Node;
 import com.Integradora.IntegradoraEliel.datastructures.SinglyLinkedList;
 import com.Integradora.IntegradoraEliel.models.Book;
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
-import java.util.List;
 
 
 
@@ -29,8 +27,8 @@ public class BookService {
 
     //A ver este metodo obtiene todos los libros pero solo los activos
     //Osea los que no han sido eliminados logicamente
-    public List<Book> getAllBooks() {
-        List<Book> result = new ArrayList<>();//Aqui guardo en esta nueva lista los libros activos
+    public Object[] getAllBooks() {
+        SinglyLinkedList<Book> result = new SinglyLinkedList<>();
         Node<Book> current = books.getHead();//Paso a recorrer la lista enlazada desde la cabeza
 
         while (current != null) {
@@ -40,7 +38,7 @@ public class BookService {
             }
             current = current.next;//Paso al siguiente nodo
         }
-        return result;//Retorno la lista de libros activos
+        return result.toArray();//Retorno como arreglo
     }
     //Obtiene el libro por ID
     public Book getBookById(Long id) {
@@ -81,8 +79,8 @@ public class BookService {
         return null; // Si no encuentra el libro
     }
     //Metodo para buscar libros por titulo
-    public List<Book> searchByTitle(String title){
-        List<Book> result = new ArrayList<>();//Aqui guardo los libros que coincidan con la busqueda
+    public Object[] searchByTitle(String title){
+        SinglyLinkedList<Book> result = new SinglyLinkedList<>();
         Node<Book> current = books.getHead();//Empiezo a recorrer la lista desde la cabeza
         while (current != null){
 
@@ -94,6 +92,6 @@ public class BookService {
             }
             current = current.next;//Paso al siguiente nodo
         }
-        return result;//Retorno la lista de libros que coinciden con la busqueda
+        return result.toArray();//Retorno como arreglo
     }
 }

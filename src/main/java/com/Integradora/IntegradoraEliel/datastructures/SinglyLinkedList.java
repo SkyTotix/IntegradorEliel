@@ -79,5 +79,18 @@ public class SinglyLinkedList<T> {
     public Node<T> getHead(){
         return head;
     }
+
+    //con esto transformo  la lista enlazada a un arreglo para poder retornarla en las respuestas HTTP
+    public Object[] toArray(){
+        Object[] result = new Object[size];
+        Node<T> actual = head;
+        int i = 0;
+        while (actual != null){
+            result[i] = actual.data;
+            actual = actual.next;
+            i++;
+        }
+        return result;
+    }
     //PSDT maldito sonnar cube a veces ayua y otras no jajajaaj
 }

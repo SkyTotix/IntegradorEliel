@@ -5,8 +5,6 @@ import com.Integradora.IntegradoraEliel.services.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 
 @RestController
 @RequestMapping("/api/users")
@@ -25,7 +23,7 @@ public class UserController {
     }
     //Obtengo todos los usuarios
     @GetMapping
-    public ResponseEntity<List<User>> getAllUsers(){
+    public ResponseEntity<?> getAllUsers(){
         return ResponseEntity.ok(userService.getAllUsers());//Retorno la lista de usuarios
     }
     //Obtengo un usuario por su ID

@@ -1,11 +1,9 @@
 package com.Integradora.IntegradoraEliel.controllers;
 
-import com.Integradora.IntegradoraEliel.models.Loan;
 import com.Integradora.IntegradoraEliel.services.LoanService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -26,24 +24,24 @@ public class LoanController {
         return ResponseEntity.ok(result);
     }
     //Devolver un prestamo
-    @PostMapping("{loanId}/return")
+    @PostMapping("/{loanId}/return")
     public ResponseEntity<String> returnLoan(@PathVariable Long loanId){
         String result = loanService.returnLoan(loanId);
         return ResponseEntity.ok(result);
     }
     //Obtener todos los prestamos activos
     @GetMapping("/active")
-    public ResponseEntity<List<Loan>> getActiveLoans() {
+    public ResponseEntity<?> getActiveLoans() {
         return ResponseEntity.ok(loanService.getActiveLoans());
     }
     //Obtener todos los prestamos
     @GetMapping
-    public ResponseEntity<List<Loan>> getAllLoans(){
+    public ResponseEntity<?> getAllLoans(){
         return ResponseEntity.ok(loanService.getActiveLoans());
     }
     //Obtener prestamos por usuario
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<Loan>> getLoanByUser(@PathVariable Long userId){
+    public ResponseEntity<?> getLoanByUser(@PathVariable Long userId){
         return ResponseEntity.ok(loanService.getLoansByUser(userId));
     }
 }

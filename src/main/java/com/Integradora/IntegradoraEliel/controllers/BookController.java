@@ -6,7 +6,7 @@ import com.Integradora.IntegradoraEliel.services.BookService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.util.Map;
 
 @RestController//indica que esta clase maneja peticiones a la API REST
 @RequestMapping("/api/books")//ruta base para todas las peticiones relacionadas con libros, esto ya lo veo en scalar
@@ -30,8 +30,8 @@ public class BookController {
     @GetMapping
     //El metodo getAllBooks maneja las peticiones GET a /books y retorna una lista de todos los libros
     //en espanol estamos diciendo que este metodo responde a las peticiones GET a /books
-    //y devuelve una lista de todos los libros disponibles
-    public ResponseEntity<List<Book>> getAllBooks() {
+    //y devuelve una lista de todos los libros disponibles (ahora como arreglo)
+    public ResponseEntity<?> getAllBooks() {
         return ResponseEntity.ok(bookService.getAllBooks());//Llamamos al servicio para obtener todos los libros y retornamos la respuesta
     }
     //GET /api/books/{id} esto obtiene un libro por su ID
@@ -56,8 +56,23 @@ public class BookController {
         }
         return ResponseEntity.notFound().build();//Si no encontramos el libro retornamos un 404 error
    }
+
+   //con este solo actualizamos el estado activo/inactivo del libro
+   @PatchMapping("/{id}/status")
+   public ResponseEntity<Book> updateBookStatus(@PathVariable Long id, @RequestBody Map<String, Boolean> body){
+       Boolean active = body.get("active");
+       if (active == null) {
+           return ResponseEntity.badRequest().build();
+       }
+       Book updated = bookService.updateStatus(id, active);
+       if(updated != null){
+           return ResponseEntity.ok(updated);
+       }
+       return ResponseEntity.notFound().build();
+   }
+
    @GetMapping("/search")
-    public ResponseEntity<List<Book>> searchByTitle(@RequestParam String title){
+    public ResponseEntity<?> searchByTitle(@RequestParam String title){
         return ResponseEntity.ok(bookService.searchByTitle(title));
    }
 

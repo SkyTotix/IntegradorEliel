@@ -9,8 +9,6 @@ import com.Integradora.IntegradoraEliel.models.Loan;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 public class LoanService {
@@ -40,9 +38,10 @@ public class LoanService {
             book.setAvailableCopies(book.getAvailableCopies() - 1);
 
 
-            //Esto esta complicado pero entiendo que aqui estoy creando una accion de historial
-            //usando la clase HistoryAction para registrar que se creo un prestamo
-            HistoryAction action = new HistoryAction("CREAR_PRESTAMO", loan.getId(), userId, bookId);
+            //Registro la accion en el historial
+            HistoryAction action = new HistoryAction("CREATE_LOAN", loan.getId(), userId, bookId);
+            //Guardo las copias disponibles anteriores para poder deshacer
+            action.setPreviousState(book.getAvailableCopies() + 1);
             historyService.addAction(action);
 
             return loan; //Retorno el prestamo creado
@@ -51,9 +50,9 @@ public class LoanService {
             //y aqui si no hay copias disponibles agrego al usuario a la lista de espera
             book.getWaitingList().enqueue(userId);
             //Registro la accion en el historial
-            HistoryAction action = new HistoryAction("AGREGAR_LISTA_ESPERA", null, userId, bookId);
+            HistoryAction action = new HistoryAction("ADD_TO_WAITLIST", null, userId, bookId);
             historyService.addAction(action);
-            return "Usuario agregado a la lista de espera para el libro con ID:" + book.getWaitingList().size();
+            return "Usuario agregado a la lista de espera. Posicion: " + book.getWaitingList().size();
         }
     }
         //Ahora voy a devolver el prestamo creado, y si definitivamente  esto es complicado
@@ -73,7 +72,9 @@ public class LoanService {
             Book book = bookService.getBookById(loan.getBookId());//Obtengo el libro asociado al prestamo
 
             //Creo la accion de historial para la devolucion
-            HistoryAction action = new HistoryAction("DEVUELVE_PRESTAMO", loan.getId(), loan.getUserId(), loan.getBookId());
+            HistoryAction action = new HistoryAction("RETURN_LOAN", loan.getId(), loan.getUserId(), loan.getBookId());
+            //Guardo el prestamo completo como estado anterior para poder restaurarlo
+            action.setPreviousState(loan);
             historyService.addAction(action);//Registro la accion en el historial
 
             //Ahora voy a verficar si hay usuarios en la lista de espera
@@ -84,9 +85,12 @@ public class LoanService {
                 nextId ++;
                 loans.add(newLoan);
 
-                HistoryAction autoLoanAction = new HistoryAction("CREAR_PRESTAMO_AUTOMATICO", newLoan.getId(), nextUserId, book.getId());
+                //Registro con nombre CREATE_LOAN_AUTO para saber que fue automatico
+                HistoryAction autoLoanAction = new HistoryAction("CREATE_LOAN_AUTO", newLoan.getId(), nextUserId, book.getId());
+                //Guardo el userId para poder re-encolarlo si se deshace
+                autoLoanAction.setPreviousState(nextUserId);
                 historyService.addAction(autoLoanAction);//Registro la accion de prestamo automatico en el historial
-                return "Libro devuelto. Nuevo prestamo creado automaticamente para el usuario con ID" + nextUserId;
+                return "Libro devuelto. Nuevo prestamo creado automaticamente para el usuario con ID: " + nextUserId;
 
             } else {
                 book.setAvailableCopies(book.getAvailableCopies() + 1);//Si no hay usuarios en la lista de espera, aumento las copias disponibles
@@ -103,9 +107,9 @@ public class LoanService {
         }
         return null; // Si no encuentra el prestamo
     }
-    //Obtengo todos los prestamos activos (no devueltos)
-    public List<Loan> getActiveLoans(){
-        List<Loan> result = new ArrayList<>();//Lista donde guardare los prestamos activos
+    //Obtengo todos los prestamos activos
+    public Object[] getActiveLoans(){
+        SinglyLinkedList<Loan> result = new SinglyLinkedList<>();
         Node<Loan> current = loans.getHead();//Empiezo desde la cabeza
         while (current != null) {
             //Si el prestamo no ha sido devuelto lo agrego a la lista resultado
@@ -114,11 +118,11 @@ public class LoanService {
             }
             current = current.next;//Sigo al siguiente nodo
         }
-        return result;//Retorno la lista de prestamos activos
+        return result.toArray();//Retorno como arreglo
     }
     //Obtengo los prestamos de un usuario especifico
-    public List<Loan> getLoansByUser(Long userId){
-        List<Loan> result = new ArrayList<>();//Lista donde guardare los prestamos del usuario
+    public Object[] getLoansByUser(Long userId){
+        SinglyLinkedList<Loan> result = new SinglyLinkedList<>();
         Node<Loan> current = loans.getHead();//Empiezo desde la cabeza
         while (current != null){
             //Si el prestamo pertenece al usuario lo agrego a la lista resultado
@@ -127,7 +131,7 @@ public class LoanService {
             }
             current = current.next;//Sigo al siguiente nodo
         }
-        return result;
+        return result.toArray();
     }
     //Elimino un prestamo por su ID esot es para el UNDO
     public boolean deleteLoan(Long loanId){
