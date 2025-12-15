@@ -34,12 +34,13 @@ public class HistoryService {
     }
     //Obtengo todito el historial como una pila de accciones
     public List<HistoryAction> getAll(){
-        List<HistoryAction> result = new ArrayList<>();
-        Object[] array = historyStack.toArray();
+        List<HistoryAction> result = new ArrayList<>();//Lista donde guardare las acciones
+        Object[] array = historyStack.toArray();//Convierto la pila a un arreglo
+        //Recorro el arreglo de atras para adelante para mantener el orden LIFO
         for (int  i = array.length - 1; i>=0; i--){
-            result.add((HistoryAction) array[i]);
+            result.add((HistoryAction) array[i]);//Agrego cada accion a la lista resultado
         }
-        return result;
+        return result;//Retorno la lista de acciones
     }
 
     //Verifico si el historial esta vacio
