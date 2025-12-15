@@ -27,12 +27,12 @@ public class LoanService {
     }
 
     //Aqui voy a crear un prestamo de libro
-    public Object createLoan(Long userId, Long bookId){
+    public Object createLoan(Long userId, Long bookId) {
         Book book = bookService.getBookById(bookId);//Obtengo el libro por su ID
-        if (book == null){
+        if (book == null) {
             return "No pude encontrar el libro con ID: " + bookId;
         }
-        if (book.getAvailableCopies() > 0){
+        if (book.getAvailableCopies() > 0) {
             Loan loan = new Loan(nextId, userId, bookId);//Creo el prestamo
             nextId++;//Incremento el ID para el siguiente prestamo
             loans.add(loan);//Agrego el prestamo a la lista
@@ -47,7 +47,7 @@ public class LoanService {
 
             return loan; //Retorno el prestamo creado
 
-        }else{
+        } else {
             //y aqui si no hay copias disponibles agrego al usuario a la lista de espera
             book.getWaitingList().enqueue(userId);
             //Registro la accion en el historial
@@ -55,7 +55,7 @@ public class LoanService {
             historyService.addAction(action);
             return "Usuario agregado a la lista de espera para el libro con ID:" + book.getWaitingList().size();
         }
-
+    }
         //Ahora voy a devolver el prestamo creado, y si definitivamente  esto es complicado
         public String returnLoan(Long loanId){
             Loan loan = getLoanById(loanId);
@@ -75,31 +75,24 @@ public class LoanService {
             //Creo la accion de historial para la devolucion
             HistoryAction action = new HistoryAction("DEVUELVE_PRESTAMO", loan.getId(), loan.getUserId(), loan.getBookId());
             historyService.addAction(action);//Registro la accion en el historial
+
+            //Ahora voy a verficar si hay usuarios en la lista de espera
+            if (!book.getWaitingList().isEmpty()){
+                Long nextUserId = book.getWaitingList().dequeue();
+                //creo un nuevo prestamo para el siguiente usuario en la lista de espera
+                Loan newLoan = new Loan(nextId, nextUserId, book.getId());
+                nextId ++;
+                loans.add(newLoan);
+
+                HistoryAction autoLoanAction = new HistoryAction("CREAR_PRESTAMO_AUTOMATICO", newLoan.getId(), nextUserId, book.getId());
+                historyService.addAction(autoLoanAction);//Registro la accion de prestamo automatico en el historial
+                return "Libro devuelto. Nuevo prestamo creado automaticamente para el usuario con ID" + nextUserId;
+
+            } else {
+                book.setAvailableCopies(book.getAvailableCopies() + 1);//Si no hay usuarios en la lista de espera, aumento las copias disponibles
+                return "Libro devuelto exitosamente";
+            }
         }
-        //Ahora voy a verficar si hay usuarios en la lisa de espera
-        if (!book.getWaitingList().isEmpty()){
-            Long nextUserId = book.getWaitingList().dequeue();
-            //creo un nuevo prestamo para el siguiente usuario en la lista de espera
-            Loan newLoan = new Loan(nextId, nextUserId, book.getId());
-            nextId ++;
-            loans.add(newLoan);
-
-            HistoryAction autoLoanAction = new HistoryAction("CREAR_PRESTAMO_AUTOMATICO", newLoan.getId(), nextUserId, book.getId());
-            historyService.addAction(autoLoanAction);//Registro la accion de prestamo automatico en el historial
-            return "Libro devuelto. Nuevo prestamo creado automaticamente para el usuario con ID" + nextUserId;
-
-
-
-        }else {
-            book.setAvailableCopies(book.getAvailableCopies() + 1);//Si no hay usuarios en la lista de espera, aumento las copias disponibles
-            return "Libro devuelto exitosamente";
-        }
-
-
-
-
-
-    }
     public Loan getLoanById(Long id){
         Node<Loan> current = loans.getHead();
         while (current != null){
