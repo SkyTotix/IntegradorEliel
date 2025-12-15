@@ -24,17 +24,19 @@ public class UserController {
         return ResponseEntity.ok(created);
 
     }
+    //Obtengo todos los usuarios
     @GetMapping
     public ResponseEntity<List<User>> getAllUsers(){
-        return ResponseEntity.ok(userService.getAllUsers());
+        return ResponseEntity.ok(userService.getAllUsers());//Retorno la lista de usuarios
     }
+    //Obtengo un usuario por su ID
     @GetMapping("/{id}")
     public ResponseEntity<User> getUserById(@PathVariable Long id){
         User user = userService.getUserById(id);
         if (user != null){
-            return ResponseEntity.ok(user);
+            return ResponseEntity.ok(user);//Si encuentro el usuario lo retorno
         }
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.notFound().build();//Si no lo encuentro retorno un 404
     }
 
 
