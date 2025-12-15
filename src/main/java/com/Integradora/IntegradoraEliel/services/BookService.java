@@ -56,13 +56,15 @@ public class BookService {
         }
         return null; //Si no encuentra el libro
     }
-    //A ver a ver aqui lo que hacemos es eliminar un libro
+    //A ver a ver aqui lo que hacemos es actualizar un libro
     public Book updateBook(Long id, Book newData){
         Book book = getBookById(id);//Buscamos el libro por ID
         if (book != null) {
             book.setTitle(newData.getTitle());//Actualizamos los datos del libro
             book.setAuthor(newData.getAuthor());//como el titulo, autor, etc
             book.setTotalCopies(newData.getTotalCopies());//segun los nuevos datos que le pasamos
+            book.setAvailableCopies(newData.getAvailableCopies());//Actualizamos las copias disponibles
+            book.setActive(newData.isActive());//Actualizamos el estado activo/inactivo
             //Finalmente retornamos el libro actualizado
             return book;
         }
